@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a0a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>منصة شاكوف للاستثمار</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Noto+Kufi+Arabic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;font-family:'Tajawal',sans-serif;background:#0a0a1a;overflow-x:hidden;-webkit-tap-highlight-color:transparent;color:#fff}
+input,button,select{font-family:'Tajawal',sans-serif;outline:none}
+button{cursor:pointer}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0a0a1a}
+::-webkit-scrollbar-thumb{background:#c9a84c;border-radius:3px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(201,168,76,.3)}50%{box-shadow:0 0 40px rgba(201,168,76,.6)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes countUp{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes popIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hidden{display:none!important}
+.input-field{width:100%;padding:13px 16px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.15);border-radius:12px;color:#fff;font-size:15px;transition:border-color .3s}
+.input-field:focus{border-color:rgba(201,168,76,.5)}
+.input-field::placeholder{color:rgba(255,255,255,.25)}
+.input-label{color:#c9a84c;font-size:13px;margin-bottom:6px;display:block;font-weight:500}
+.gold-btn{width:100%;padding:15px;background:linear-gradient(135deg,#c9a84c,#dbb85e);border:none;border-radius:12px;color:#0a0a1a;font-size:16px;font-weight:800;font-family:'Noto Kufi Arabic',sans-serif;letter-spacing:1px;transition:all .3s;margin-top:8px}
+.gold-btn:disabled{background:rgba(201,168,76,.3);cursor:wait}
+.link{color:#c9a84c;font-size:14px;cursor:pointer;font-weight:700;text-decoration:underline}
+.err-box{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.3);border-radius:10px;padding:10px 14px;margin-bottom:16px;color:#ff6b6b;font-size:13px;text-align:center}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);border-radius:16px;padding:14px 28px;z-index:1000;animation:slideUp .5s ease;font-weight:700;font-size:15px;box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+.toast-success{background:linear-gradient(135deg,#1a472a,#0d2818);border:1px solid rgba(0,255,100,.3);color:#4ade80}
+.toast-error{background:linear-gradient(135deg,#4a1a1a,#2d0d0d);border:1px solid rgba(255,80,80,.3);color:#ff6b6b}
+.logout-btn{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.2);border-radius:10px;padding:8px 16px;color:#ff6b6b;font-size:13px}
+.header{background:linear-gradient(135deg,rgba(20,20,50,.9),rgba(10,10,30,.95));border-bottom:1px solid rgba(201,168,76,.15);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(10,10,30,.97),rgba(5,5,20,.99));border-top:1px solid rgba(201,168,76,.15);display:flex;justify-content:space-around;padding:10px 0 max(14px,env(safe-area-inset-bottom));backdrop-filter:blur(20px);z-index:50}
+.nav-item{text-align:center;cursor:pointer;transition:all .3s}
+.nav-label{font-size:10px;margin-top:2px}
+.profit-card{background:linear-gradient(135deg,#1a1a3e,#0f0f28,#1a0a2e);border:1px solid rgba(201,168,76,.25);border-radius:20px;padding:28px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+.stat-box{flex:1;background:rgba(201,168,76,.08);border-radius:12px;padding:12px;text-align:center}
+.quick-action{border-radius:16px;padding:20px 16px;text-align:center;cursor:pointer;transition:all .3s}
+.inv-row{background:rgba(20,20,50,.6);border:1px solid rgba(201,168,76,.1);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.empty-state{text-align:center;padding:30px;color:rgba(255,255,255,.3)}
+.pkg-card{background:linear-gradient(145deg,rgba(20,20,50,.9),rgba(10,10,30,.95));border-radius:18px;padding:20px 14px;text-align:center;position:relative;overflow:hidden;transition:all .3s}
+.wallet-box{background:linear-gradient(135deg,#1a1a3e,#0f0f28);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:28px 20px;margin-bottom:20px;text-align:center;animation:glow 3s ease-in-out infinite}
+.history-row{background:rgba(20,20,50,.6);border:1px solid rgba(100,200,100,.1);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.admin-header{background:linear-gradient(135deg,rgba(180,30,30,.2),rgba(20,20,50,.9));border-bottom:1px solid rgba(255,80,80,.15);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.admin-stat{background:rgba(20,20,50,.6);border-radius:14px;padding:14px 10px;text-align:center}
+.admin-section{background:linear-gradient(135deg,rgba(30,30,60,.8),rgba(15,15,40,.9));border:1px solid rgba(201,168,76,.2);border-radius:18px;padding:20px;margin-bottom:20px}
+.send-btn{flex:1;padding:12px;border:none;border-radius:12px;font-size:13px;font-weight:800;font-family:'Noto Kufi Arabic',sans-serif}
+.user-card{border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:all .3s}
+.user-badge{background:rgba(201,168,76,.1);border-radius:8px;padding:4px 10px;font-size:11px;color:#c9a84c;display:inline-block;margin:2px}
+.admin-tab-bar{display:flex;gap:6px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.admin-tab{padding:10px 14px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid rgba(201,168,76,.15);background:rgba(201,168,76,.05);color:rgba(255,255,255,.5);white-space:nowrap;transition:all .3s}
+.admin-tab.active{background:linear-gradient(135deg,#c9a84c,#dbb85e);color:#0a0a1a;border-color:#c9a84c}
+.code-card{background:rgba(20,20,50,.6);border:1px solid rgba(201,168,76,.15);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.code-text{font-family:monospace;font-size:16px;font-weight:900;letter-spacing:2px;color:#c9a84c;background:rgba(201,168,76,.08);padding:6px 12px;border-radius:10px;display:inline-block;cursor:pointer}
+.code-active{background:rgba(100,200,100,.15);color:#4ade80;border:1px solid rgba(100,200,100,.2);display:inline-block;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:700}
+.code-used{background:rgba(255,200,0,.1);color:#fbbf24;border:1px solid rgba(255,200,0,.2);display:inline-block;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:700}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
+.modal-card{background:linear-gradient(145deg,rgba(20,20,50,.98),rgba(10,10,30,.99));border:1px solid rgba(201,168,76,.25);border-radius:24px;padding:28px 24px;width:100%;max-width:400px;animation:popIn .4s ease;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.1);border:none;border-radius:50%;width:32px;height:32px;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.loading-wrap{min-height:100vh;background:linear-gradient(135deg,#0a0a1a,#1a1a3e,#0a0a1a);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.select-field{width:100%;padding:13px 16px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.15);border-radius:12px;color:#fff;font-size:15px}
+.select-field option{background:#1a1a3e;color:#fff}
+.withdraw-card{background:rgba(20,20,50,.6);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.withdraw-pending{border:1px solid rgba(255,200,0,.2)}
+.withdraw-done{border:1px solid rgba(100,200,100,.15);opacity:.7}
+.badge-new{background:rgba(255,80,80,.2);color:#ff6b6b;border-radius:50%;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;padding:0 6px;animation:pulse 2s infinite;margin-right:4px}
+</style>
+</head>
+<body>
+
+<div id="loadingPage" class="loading-wrap">
+<div style="font-size:60px;animation:spin 2s linear infinite,float 3s ease-in-out infinite">💰</div>
+<p style="color:#c9a84c;font-family:'Noto Kufi Arabic',sans-serif;font-size:18px;margin-top:20px">جاري التحميل...</p>
+</div>
+
+<div id="loginPage" class="hidden" style="min-height:100vh;background:linear-gradient(135deg,#0a0a1a,#12122e 40%,#1a0a2e 70%,#0a0a1a);display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(201,168,76,.08),transparent 50%)"></div>
+<div style="position:absolute;top:10%;right:5%;font-size:80px;opacity:.05;animation:float 6s ease-in-out infinite">💰</div>
+<div style="background:linear-gradient(145deg,rgba(20,20,50,.95),rgba(10,10,30,.98));border:1px solid rgba(201,168,76,.2);border-radius:24px;padding:36px 28px;width:100%;max-width:420px;animation:fadeIn .8s ease;position:relative">
+<div style="position:absolute;top:-1px;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,#c9a84c,transparent)"></div>
+<div style="text-align:center;margin-bottom:32px">
+<div style="font-size:50px;margin-bottom:8px;animation:float 4s ease-in-out infinite">🏦</div>
+<h1 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:28px;font-weight:900;background:linear-gradient(135deg,#c9a84c,#f0d078,#c9a84c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:shimmer 3s linear infinite">منصة شاكوف</h1>
+<p style="color:rgba(201,168,76,.6);font-size:13px;margin-top:4px;letter-spacing:2px">SHAKOV INVESTMENT</p>
+</div>
+<div style="margin-bottom:16px"><label class="input-label">البريد الإلكتروني</label><input id="loginEmail" class="input-field" placeholder="example@email.com" dir="ltr"></div>
+<div style="margin-bottom:20px"><label class="input-label">كلمة المرور</label><input id="loginPass" class="input-field" type="password" placeholder="••••••••" dir="ltr"></div>
+<div id="loginErr" class="err-box hidden"></div>
+<button id="loginBtn" class="gold-btn" onclick="doLogin()">تسجيل الدخول</button>
+<div style="text-align:center;margin-top:20px"><span style="color:rgba(255,255,255,.4);font-size:14px">ليس لديك حساب؟ </span><span class="link" onclick="showPage('registerPage')">سجل الآن</span></div>
+</div>
+</div>
+
+<div id="registerPage" class="hidden" style="min-height:100vh;background:linear-gradient(135deg,#0a0a1a,#12122e 40%,#1a0a2e 70%,#0a0a1a);display:flex;align-items:center;justify-content:center;padding:20px;position:relative">
+<div style="background:linear-gradient(145deg,rgba(20,20,50,.95),rgba(10,10,30,.98));border:1px solid rgba(201,168,76,.2);border-radius:24px;padding:36px 28px;width:100%;max-width:420px;animation:fadeIn .8s ease;position:relative">
+<div style="position:absolute;top:-1px;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,#c9a84c,transparent)"></div>
+<div style="text-align:center;margin-bottom:28px"><div style="font-size:44px;margin-bottom:8px">✨</div><h1 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:24px;font-weight:900;color:#c9a84c">إنشاء حساب جديد</h1></div>
+<div style="margin-bottom:16px"><label class="input-label">الاسم الكامل</label><input id="regName" class="input-field" placeholder="أدخل اسمك"></div>
+<div style="margin-bottom:16px"><label class="input-label">البريد الإلكتروني</label><input id="regEmail" class="input-field" placeholder="example@email.com" dir="ltr"></div>
+<div style="margin-bottom:16px"><label class="input-label">رقم الهاتف</label><input id="regPhone" class="input-field" placeholder="07XXXXXXXXX" dir="ltr"></div>
+<div style="margin-bottom:20px"><label class="input-label">كلمة المرور</label><input id="regPass" class="input-field" type="password" placeholder="••••••••" dir="ltr"></div>
+<div id="regErr" class="err-box hidden"></div>
+<button id="regBtn" class="gold-btn" onclick="doRegister()">إنشاء الحساب</button>
+<div style="text-align:center;margin-top:18px"><span style="color:rgba(255,255,255,.4);font-size:14px">لديك حساب؟ </span><span class="link" onclick="showPage('loginPage')">تسجيل الدخول</span></div>
+</div>
+</div>
+
+<div id="dashboardPage" class="hidden" style="min-height:100vh;padding-bottom:80px">
+<div class="header"><div><p style="font-size:12px;color:rgba(201,168,76,.6)">مرحباً بك</p><h2 id="dashName" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:18px;color:#c9a84c;font-weight:800"></h2></div><button class="logout-btn" onclick="doLogout()">خروج</button></div>
+<div style="padding:16px 16px 0">
+
+<div id="tabHome">
+<div class="profit-card"><div style="position:absolute;top:-30px;left:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(201,168,76,.1),transparent);border-radius:50%"></div><p style="font-size:13px;color:rgba(201,168,76,.7);margin-bottom:8px">💰 إجمالي أرباحك</p><div style="display:flex;align-items:baseline;gap:8px"><span id="homeProfitIQD" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:36px;font-weight:900;color:#c9a84c">0</span><span style="color:rgba(201,168,76,.7);font-size:16px;font-weight:700">د.ع</span></div><p id="homeProfitUSD" style="font-size:12px;color:rgba(255,255,255,.3);margin-top:6px"></p><div style="display:flex;gap:12px;margin-top:20px"><div class="stat-box"><p style="font-size:11px;color:rgba(255,255,255,.4)">مستثمَر</p><p id="homeInvested" style="font-size:18px;font-weight:800">$0</p></div><div class="stat-box"><p style="font-size:11px;color:rgba(255,255,255,.4)">الباقات</p><p id="homePackages" style="font-size:18px;font-weight:800">0</p></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px">
+<div class="quick-action" style="background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.2)" onclick="switchTab('store')"><div style="font-size:28px;margin-bottom:6px">🛒</div><p style="color:#c9a84c;font-weight:700;font-size:12px">شراء</p></div>
+<div class="quick-action" style="background:linear-gradient(135deg,rgba(100,200,100,.1),rgba(100,200,100,.03));border:1px solid rgba(100,200,100,.15)" onclick="switchTab('wallet')"><div style="font-size:28px;margin-bottom:6px">💰</div><p style="color:#4ade80;font-weight:700;font-size:12px">المحفظة</p></div>
+<div class="quick-action" style="background:linear-gradient(135deg,rgba(255,100,100,.1),rgba(255,100,100,.03));border:1px solid rgba(255,100,100,.15)" onclick="switchTab('withdraw')"><div style="font-size:28px;margin-bottom:6px">🏧</div><p style="color:#f87171;font-weight:700;font-size:12px">سحب</p></div>
+</div>
+<h3 style="color:#c9a84c;font-size:16px;font-weight:700;margin-bottom:12px">آخر الاستثمارات</h3>
+<div id="homeRecent"></div>
+</div>
+
+<div id="tabStore" class="hidden">
+<div style="text-align:center;margin-bottom:24px"><h2 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:22px;color:#c9a84c;font-weight:900">🏪 المتجر</h2></div>
+<div style="background:linear-gradient(135deg,rgba(30,30,60,.8),rgba(15,15,40,.9));border:1px solid rgba(201,168,76,.25);border-radius:18px;padding:24px 20px;margin-bottom:24px"><div style="text-align:center;margin-bottom:16px"><div style="font-size:36px;margin-bottom:8px">🔑</div><h3 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;color:#c9a84c;font-weight:800">تفعيل كود الشراء</h3></div><div style="margin-bottom:14px"><input id="redeemCodeInput" class="input-field" placeholder="SHK-XXXX-XXXX" dir="ltr" style="text-align:center;font-size:18px;font-weight:700;letter-spacing:2px;font-family:monospace"></div><div id="redeemErr" class="err-box hidden"></div><button id="redeemBtn" class="gold-btn" style="margin-top:0" onclick="redeemCode()">🔓 تفعيل</button></div>
+<div id="storeGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+</div>
+
+<div id="tabWallet" class="hidden">
+<div style="text-align:center;margin-bottom:24px"><h2 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:22px;color:#c9a84c;font-weight:900">💰 المحفظة</h2></div>
+<div class="wallet-box"><p style="font-size:13px;color:rgba(201,168,76,.7);margin-bottom:4px">الرصيد</p><div id="walletIQD" style="font-size:40px;font-weight:900;color:#c9a84c;font-family:'Noto Kufi Arabic',sans-serif">0</div><div style="font-size:16px;color:rgba(201,168,76,.7);font-weight:700">دينار عراقي</div><div style="margin-top:12px;padding:8px 20px;background:rgba(201,168,76,.1);border-radius:10px;display:inline-block"><span id="walletUSD" style="color:rgba(255,255,255,.5);font-size:13px"></span></div><br><button onclick="switchTab('withdraw')" style="margin-top:16px;padding:10px 24px;background:linear-gradient(135deg,#f87171,#ef4444);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:800;font-family:'Noto Kufi Arabic',sans-serif">🏧 سحب</button></div>
+<h3 style="color:#c9a84c;font-size:15px;font-weight:700;margin-bottom:12px">📦 استثماراتي</h3><div id="walletInvestments"></div>
+</div>
+
+<div id="tabWithdraw" class="hidden">
+<div style="text-align:center;margin-bottom:24px"><h2 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:22px;color:#c9a84c;font-weight:900">🏧 سحب أموال</h2></div>
+<div style="background:linear-gradient(135deg,rgba(30,30,60,.8),rgba(15,15,40,.9));border:1px solid rgba(248,113,113,.2);border-radius:18px;padding:24px 20px;margin-bottom:20px">
+<div style="text-align:center;margin-bottom:16px"><p style="color:rgba(255,255,255,.4);font-size:13px">رصيدك المتاح</p><div id="withdrawBalance" style="font-size:32px;font-weight:900;color:#c9a84c;font-family:'Noto Kufi Arabic',sans-serif;margin-top:4px">0 د.ع</div></div>
+<div style="margin-bottom:14px"><label class="input-label">المبلغ بالدولار</label><input id="withdrawAmt" class="input-field" type="number" step="0.01" placeholder="مثال: 5" dir="ltr" oninput="updateWithdrawPreview()"><p id="withdrawIQDPreview" style="color:rgba(201,168,76,.6);font-size:12px;margin-top:6px"></p></div>
+<div style="margin-bottom:14px"><label class="input-label">حساب تليكرام</label><input id="withdrawTelegram" class="input-field" placeholder="@username أو رقم" dir="ltr"></div>
+<div style="margin-bottom:14px"><label class="input-label">ملاحظات (اختياري)</label><input id="withdrawNote" class="input-field" placeholder="مثل: زين كاش"></div>
+<div id="withdrawErr" class="err-box hidden"></div>
+<button id="withdrawBtn" class="gold-btn" style="margin-top:0;background:linear-gradient(135deg,#f87171,#ef4444)" onclick="submitWithdraw()">🏧 تأكيد السحب</button>
+</div>
+<h3 style="color:#c9a84c;font-size:15px;font-weight:700;margin-bottom:12px">📋 طلباتي السابقة</h3><div id="withdrawHistory"></div>
+</div>
+
+<div id="tabHistory" class="hidden">
+<div style="text-align:center;margin-bottom:24px"><h2 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:22px;color:#c9a84c;font-weight:900">📊 سجل الأرباح</h2></div><div id="historyList"></div>
+</div>
+</div>
+
+<div class="bottom-nav">
+<div class="nav-item" data-tab="home" onclick="switchTab('home')"><div style="font-size:20px">🏠</div><div class="nav-label">الرئيسية</div></div>
+<div class="nav-item" data-tab="store" onclick="switchTab('store')"><div style="font-size:20px">🛒</div><div class="nav-label">المتجر</div></div>
+<div class="nav-item" data-tab="wallet" onclick="switchTab('wallet')"><div style="font-size:20px">💰</div><div class="nav-label">المحفظة</div></div>
+<div class="nav-item" data-tab="withdraw" onclick="switchTab('withdraw')"><div style="font-size:20px">🏧</div><div class="nav-label">سحب</div></div>
+<div class="nav-item" data-tab="history" onclick="switchTab('history')"><div style="font-size:20px">📊</div><div class="nav-label">السجل</div></div>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminPage" class="hidden" style="min-height:100vh">
+<div class="admin-header"><div><p style="font-size:12px;color:rgba(255,80,80,.7)">🔐 لوحة التحكم</p><h2 style="font-family:'Noto Kufi Arabic',sans-serif;font-size:20px;color:#ff6b6b;font-weight:900">المدير</h2></div><button class="logout-btn" onclick="doLogout()">خروج</button></div>
+<div style="padding:16px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:20px">
+<div class="admin-stat"><div style="font-size:20px">👥</div><div id="adminStat1" style="font-size:16px;font-weight:900;color:#c9a84c;margin-top:4px">0</div><div style="font-size:9px;color:rgba(255,255,255,.4)">مستثمرين</div></div>
+<div class="admin-stat"><div style="font-size:20px">💰</div><div id="adminStat2" style="font-size:16px;font-weight:900;color:#4ade80;margin-top:4px">$0</div><div style="font-size:9px;color:rgba(255,255,255,.4)">استثمار</div></div>
+<div class="admin-stat"><div style="font-size:20px">🎟️</div><div id="adminStat3" style="font-size:16px;font-weight:900;color:#60a5fa;margin-top:4px">0</div><div style="font-size:9px;color:rgba(255,255,255,.4)">أكواد</div></div>
+<div class="admin-stat" style="border:1px solid rgba(255,80,80,.15)"><div style="font-size:20px">🏧</div><div id="adminStat4" style="font-size:16px;font-weight:900;color:#f87171;margin-top:4px">0</div><div style="font-size:9px;color:rgba(255,255,255,.4)">سحب</div></div>
+</div>
+<div class="admin-tab-bar">
+<div class="admin-tab active" data-atab="withdrawals" onclick="switchAdminTab('withdrawals')">🏧 السحب <span id="withdrawBadge" class="badge-new hidden">0</span></div>
+<div class="admin-tab" data-atab="codes" onclick="switchAdminTab('codes')">🎟️ الأكواد</div>
+<div class="admin-tab" data-atab="profits" onclick="switchAdminTab('profits')">💸 الأرباح</div>
+<div class="admin-tab" data-atab="users" onclick="switchAdminTab('users')">👥 المستخدمين</div>
+</div>
+<div id="adminTabWithdrawals"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="color:#f87171;font-size:15px;font-weight:700">⏳ طلبات اليوم</h3><button onclick="loadAdmin()" style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:6px 12px;color:#c9a84c;font-size:12px">🔄</button></div><div id="adminWithdrawList"></div></div>
+<div id="adminTabCodes" class="hidden"><div class="admin-section"><h3 style="color:#c9a84c;font-size:16px;font-weight:800;margin-bottom:16px">🎟️ إنشاء كود</h3><div style="margin-bottom:14px"><label class="input-label">الباقة</label><select id="codePackageSelect" class="select-field"><option value="">-- اختر --</option></select></div><div style="margin-bottom:14px"><label class="input-label">العدد</label><input id="codeCount" class="input-field" type="number" value="1" min="1" max="50" dir="ltr"></div><button class="gold-btn" style="margin-top:0" onclick="generateCodes()">⚡ إنشاء</button></div><h3 style="color:#c9a84c;font-size:15px;font-weight:700;margin-bottom:12px">📋 (<span id="codesCount">0</span>)</h3><div id="codesList"></div></div>
+<div id="adminTabProfits" class="hidden"><div class="admin-section"><h3 style="color:#c9a84c;font-size:16px;font-weight:800;margin-bottom:16px">💸 توزيع أرباح</h3><div style="margin-bottom:14px"><label class="input-label">المبلغ $</label><input id="adminProfitAmt" class="input-field" type="number" step="0.01" placeholder="1.5" dir="ltr" oninput="updateAdminIQD()"><p id="adminIQDPreview" style="color:rgba(201,168,76,.6);font-size:12px;margin-top:6px"></p></div><div id="adminSelectedUser" class="hidden" style="background:rgba(201,168,76,.08);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center"><span id="adminSelectedName" style="color:#c9a84c;font-weight:700"></span><span style="color:#ff6b6b;cursor:pointer;font-size:12px" onclick="deselectUser()">✕</span></div><div style="display:flex;gap:10px"><button id="sendOneBtn" class="send-btn" style="background:rgba(201,168,76,.15);color:rgba(255,255,255,.3)" onclick="sendProfitOne()">لمستخدم</button><button id="sendAllBtn" class="send-btn" style="background:rgba(100,200,100,.15);color:rgba(255,255,255,.3)" onclick="sendProfitAll()">للكل</button></div></div><input id="profitSearch" class="input-field" placeholder="🔍 ابحث..." style="margin-bottom:14px" oninput="renderProfitUsers()"><div id="profitUsersList"></div></div>
+<div id="adminTabUsers" class="hidden"><input id="adminSearch" class="input-field" placeholder="🔍 ابحث..." style="margin-bottom:14px" oninput="renderAdminUsers()"><h3 style="color:#c9a84c;font-size:15px;font-weight:700;margin-bottom:12px">👥 (<span id="adminFilterCount">0</span>)</h3><div id="adminUsersList"></div></div>
+</div></div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="modal" class="modal-overlay hidden" onclick="if(event.target===this)closeModal()"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script>
+// ===== FIREBASE INIT =====
+firebase.initializeApp({
+  apiKey: "AIzaSyCzFiFl5Y-EPH8yUIeTgzYpOqU1nEJ6LkE",
+  authDomain: "shakov-b8447.firebaseapp.com",
+  projectId: "shakov-b8447",
+  storageBucket: "shakov-b8447.firebasestorage.app",
+  messagingSenderId: "121332545357",
+  appId: "1:121332545357:web:b8bd2fe5990efe58eee904",
+  measurementId: "G-1GVERXBBE6"
+});
+var db = firebase.firestore();
+
+// ===== CONSTANTS =====
+var ADMIN_EMAIL = "admin@shakov.com";
+var ADMIN_PASS = "admin2024";
+var IQD_RATE = 1480;
+var PACKAGES = [
+  {id:1, amount:10, color:"#CD7F32", tier:"برونزي", icon:"🥉", desc:"بداية ذكية"},
+  {id:2, amount:20, color:"#C0C0C0", tier:"فضي", icon:"🥈", desc:"استثمار واعد"},
+  {id:3, amount:30, color:"#FFD700", tier:"ذهبي", icon:"🥇", desc:"فرصة ذهبية"},
+  {id:4, amount:40, color:"#E5E4E2", tier:"بلاتيني", icon:"💎", desc:"مستوى متقدم"},
+  {id:5, amount:50, color:"#00CED1", tier:"ماسي", icon:"💠", desc:"استثمار نخبوي"},
+  {id:6, amount:60, color:"#9370DB", tier:"ملكي", icon:"👑", desc:"الخيار الملكي"},
+  {id:7, amount:70, color:"#FF6347", tier:"ياقوتي", icon:"🔴", desc:"قوة الياقوت"},
+  {id:8, amount:80, color:"#00FA9A", tier:"زمردي", icon:"🟢", desc:"لمعان الزمرد"},
+  {id:9, amount:90, color:"#4169E1", tier:"سفيري", icon:"🔷", desc:"مستوى السفير"},
+  {id:10, amount:100, color:"#FFD700", tier:"أسطوري", icon:"⭐", desc:"القمة الأسطورية"}
+];
+
+// ===== STATE =====
+var currentUser = null;
+var currentUserData = null;
+var adminUsers = [];
+var adminCodes = [];
+var adminWithdrawals = [];
+var selectedAdminUser = null;
+var refreshInterval = null;
+
+// ===== HELPERS =====
+function eid(email) { return email.replace(/[.@]/g, "_"); }
+function $(id) { return document.getElementById(id); }
+function showPage(id) {
+  var pages = ['loadingPage','loginPage','registerPage','dashboardPage','adminPage'];
+  for (var i = 0; i < pages.length; i++) { $(pages[i]).classList.add('hidden'); }
+  $(id).classList.remove('hidden');
+}
+function showToast(msg, type) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast toast-' + (type || 'success');
+  setTimeout(function() { t.classList.add('hidden'); }, 3500);
+}
+function showErr(id, msg) { $(id).textContent = msg; $(id).classList.remove('hidden'); }
+function hideErr(id) { $(id).classList.add('hidden'); }
+function formatDate(d) { try { return new Date(d).toLocaleDateString("ar-IQ"); } catch(e) { return d; } }
+function formatTime(d) { try { return new Date(d).toLocaleTimeString("ar-IQ", {hour:'2-digit', minute:'2-digit'}); } catch(e) { return ''; } }
+function todayKey() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+
+// ===== SESSION =====
+function saveSession(u) { try { localStorage.setItem("shakov_session", JSON.stringify(u)); } catch(e) {} }
+function loadSession() { try { var s = localStorage.getItem("shakov_session"); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
+function clearSession() { try { localStorage.removeItem("shakov_session"); } catch(e) {} }
+
+// ===== FIRESTORE - NO orderBy, NO compound queries =====
+async function getUser(email) {
+  try { var s = await db.collection("users").doc(eid(email)).get(); return s.exists ? s.data() : null; }
+  catch(e) { console.error("getUser error:", e); return null; }
+}
+async function setUser(email, data) {
+  try { await db.collection("users").doc(eid(email)).set(data, {merge: true}); return true; }
+  catch(e) { console.error("setUser error:", e); return false; }
+}
+async function getAllUsers() {
+  try { var s = await db.collection("users").get(); var u = []; s.forEach(function(d) { u.push(Object.assign({}, d.data(), {_id: d.id})); }); return u; }
+  catch(e) { console.error("getAllUsers error:", e); return []; }
+}
+async function getAllCodes() {
+  try { var s = await db.collection("codes").get(); var c = []; s.forEach(function(d) { c.push(Object.assign({}, d.data(), {_id: d.id})); }); c.sort(function(a,b) { return (b.createdAt||'').localeCompare(a.createdAt||''); }); return c; }
+  catch(e) { console.error("getAllCodes error:", e); return []; }
+}
+async function getTodayWithdrawals() {
+  try {
+    var s = await db.collection("withdrawals").get();
+    var w = [];
+    var today = todayKey();
+    s.forEach(function(d) {
+      var data = Object.assign({}, d.data(), {_id: d.id});
+      if (data.dateKey === today) w.push(data);
+    });
+    w.sort(function(a,b) { return (b.createdAt||'').localeCompare(a.createdAt||''); });
+    return w;
+  } catch(e) { console.error("getWithdrawals error:", e); return []; }
+}
+function generateCode() {
+  var c = 'SHK-';
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for (var i = 0; i < 2; i++) {
+    for (var j = 0; j < 4; j++) c += chars[Math.floor(Math.random() * chars.length)];
+    if (i === 0) c += '-';
+  }
+  return c;
+}
+
+// ===== SAFETY TIMEOUT - show login if stuck =====
+setTimeout(function() {
+  if (!$('loadingPage').classList.contains('hidden')) {
+    showPage('loginPage');
+  }
+}, 4000);
+
+// ===== INIT =====
+window.onload = function() {
+  try {
+    var saved = loadSession();
+    if (saved) {
+      currentUser = saved;
+      if (saved.isAdmin) {
+        showPage('adminPage');
+        loadAdmin();
+      } else {
+        showPage('dashboardPage');
+        loadDashboard();
+      }
+    } else {
+      showPage('loginPage');
+    }
+  } catch(e) {
+    console.error("Init error:", e);
+    showPage('loginPage');
+  }
+
+  $('loginPass').onkeydown = function(e) { if (e.key === 'Enter') doLogin(); };
+  $('regPass').onkeydown = function(e) { if (e.key === 'Enter') doRegister(); };
+  $('redeemCodeInput').onkeydown = function(e) { if (e.key === 'Enter') redeemCode(); };
+
+  buildStore();
+  buildCodeSelect();
+};
+
+// ===== LOGIN =====
+async function doLogin() {
+  hideErr('loginErr');
+  var email = $('loginEmail').value.trim();
+  var pass = $('loginPass').value;
+  if (!email || !pass) { showErr('loginErr', 'يرجى ملء جميع الحقول'); return; }
+  $('loginBtn').disabled = true;
+  $('loginBtn').textContent = 'جاري الدخول...';
+
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+    currentUser = {email: email, isAdmin: true, name: "المدير"};
+    saveSession(currentUser);
+    showPage('adminPage');
+    loadAdmin();
+    $('loginBtn').disabled = false;
+    $('loginBtn').textContent = 'تسجيل الدخول';
+    return;
+  }
+
+  var userData = await getUser(email);
+  if (!userData) { showErr('loginErr', 'الحساب غير موجود'); $('loginBtn').disabled = false; $('loginBtn').textContent = 'تسجيل الدخول'; return; }
+  if (userData.password !== pass) { showErr('loginErr', 'كلمة المرور خاطئة'); $('loginBtn').disabled = false; $('loginBtn').textContent = 'تسجيل الدخول'; return; }
+
+  currentUser = Object.assign({}, userData, {isAdmin: false});
+  saveSession(currentUser);
+  showPage('dashboardPage');
+  loadDashboard();
+  $('loginBtn').disabled = false;
+  $('loginBtn').textContent = 'تسجيل الدخول';
+}
+
+// ===== REGISTER =====
+async function doRegister() {
+  hideErr('regErr');
+  var name = $('regName').value.trim(), email = $('regEmail').value.trim(), phone = $('regPhone').value.trim(), pass = $('regPass').value;
+  if (!name || !email || !phone || !pass) { showErr('regErr', 'يرجى ملء جميع الحقول'); return; }
+  if (pass.length < 6) { showErr('regErr', 'كلمة المرور 6 أحرف على الأقل'); return; }
+  $('regBtn').disabled = true;
+  $('regBtn').textContent = 'جاري التسجيل...';
+
+  var existing = await getUser(email);
+  if (existing) { showErr('regErr', 'البريد مسجل مسبقاً'); $('regBtn').disabled = false; $('regBtn').textContent = 'إنشاء الحساب'; return; }
+
+  var userData = {name: name, email: email, phone: phone, password: pass, investments: [], totalProfit: 0, totalInvested: 0, profitHistory: [], withdrawals: [], createdAt: new Date().toISOString()};
+  var ok = await setUser(email, userData);
+  if (!ok) { showErr('regErr', 'حصل خطأ'); $('regBtn').disabled = false; $('regBtn').textContent = 'إنشاء الحساب'; return; }
+
+  currentUser = Object.assign({}, userData, {isAdmin: false});
+  saveSession(currentUser);
+  showPage('dashboardPage');
+  loadDashboard();
+  $('regBtn').disabled = false;
+  $('regBtn').textContent = 'إنشاء الحساب';
+}
+
+// ===== LOGOUT =====
+function doLogout() {
+  clearSession();
+  currentUser = null;
+  currentUserData = null;
+  if (refreshInterval) clearInterval(refreshInterval);
+  $('loginEmail').value = '';
+  $('loginPass').value = '';
+  showPage('loginPage');
+}
+
+// ===== DASHBOARD =====
+async function loadDashboard() {
+  if (!currentUser || currentUser.isAdmin) return;
+  var d = await getUser(currentUser.email);
+  if (d) currentUserData = d; else currentUserData = currentUser;
+  renderDashboard();
+  switchTab('home');
+  if (refreshInterval) clearInterval(refreshInterval);
+  refreshInterval = setInterval(async function() {
+    var d = await getUser(currentUser.email);
+    if (d) { currentUserData = d; renderDashboard(); }
+  }, 8000);
+}
+
+function renderDashboard() {
+  var d = currentUserData;
+  if (!d) return;
+  var profitIQD = Math.round((d.totalProfit || 0) * IQD_RATE);
+
+  $('dashName').textContent = d.name || '';
+  $('homeProfitIQD').textContent = profitIQD.toLocaleString();
+  $('homeProfitUSD').textContent = '≈ $' + (d.totalProfit || 0).toFixed(2) + ' دولار';
+  $('homeInvested').textContent = '$' + (d.totalInvested || 0);
+  $('homePackages').textContent = (d.investments ? d.investments.length : 0);
+
+  var invs = d.investments || [];
+  $('homeRecent').innerHTML = invs.length === 0 ? '<div class="empty-state"><div style="font-size:40px">📭</div><p style="margin-top:10px">لا يوجد استثمارات</p></div>' : invs.slice(-3).reverse().map(function(inv, i) { return investmentHTML(inv, i); }).join('');
+
+  $('walletIQD').textContent = profitIQD.toLocaleString();
+  $('walletUSD').textContent = '≈ $' + (d.totalProfit || 0).toFixed(2);
+  $('walletInvestments').innerHTML = invs.length === 0 ? '<div class="empty-state"><div style="font-size:40px">📭</div><p style="margin-top:10px">لا يوجد</p></div>' : invs.map(function(inv, i) { return investmentHTML(inv, i, true); }).join('');
+
+  $('withdrawBalance').textContent = profitIQD.toLocaleString() + ' د.ع';
+
+  var wh = d.withdrawals || [];
+  $('withdrawHistory').innerHTML = wh.length === 0 ? '<div class="empty-state"><div style="font-size:40px">📋</div><p style="margin-top:10px">لا يوجد طلبات</p></div>' : wh.slice().reverse().map(function(w) {
+    return '<div class="withdraw-card ' + (w.status === 'pending' ? 'withdraw-pending' : 'withdraw-done') + '"><div style="display:flex;justify-content:space-between;align-items:center"><div><p style="font-weight:700;font-size:14px;color:#f87171">سحب $' + w.amountUSD + '</p><p style="color:rgba(255,255,255,.3);font-size:11px">' + formatDate(w.date) + '</p></div><div style="text-align:left"><p style="color:#f87171;font-weight:800">-' + Math.round(w.amountUSD * IQD_RATE).toLocaleString() + ' د.ع</p><p style="font-size:10px;color:' + (w.status === 'pending' ? '#fbbf24' : '#4ade80') + '">' + (w.status === 'pending' ? '⏳ قيد المعالجة' : '✅ تم') + '</p></div></div></div>';
+  }).join('');
+
+  var hist = d.profitHistory || [];
+  $('historyList').innerHTML = hist.length === 0 ? '<div class="empty-state"><div style="font-size:50px">📋</div><p style="margin-top:12px">لا يوجد أرباح</p></div>' : hist.slice().reverse().map(function(h) {
+    return '<div class="history-row"><div style="display:flex;align-items:center;gap:10px"><div style="width:40px;height:40px;border-radius:12px;background:rgba(100,200,100,.1);display:flex;align-items:center;justify-content:center;font-size:20px">💵</div><div><p style="font-weight:700;font-size:14px;color:#4ade80">ربح</p><p style="color:rgba(255,255,255,.3);font-size:11px">' + formatDate(h.date) + '</p></div></div><div style="text-align:left"><p style="color:#4ade80;font-weight:800;font-size:16px">+' + Math.round(h.amountUSD * IQD_RATE).toLocaleString() + '</p><p style="color:rgba(255,255,255,.3);font-size:10px">د.ع</p></div></div>';
+  }).join('');
+}
+
+function investmentHTML(inv, i, showStatus) {
+  return '<div class="inv-row"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">' + inv.icon + '</span><div><p style="font-weight:700;font-size:14px">' + inv.tier + '</p><p style="color:rgba(255,255,255,.3);font-size:11px">' + formatDate(inv.date) + '</p></div></div><div style="text-align:left"><span style="color:#c9a84c;font-weight:800;font-size:16px">$' + inv.amount + '</span>' + (showStatus ? '<p style="color:rgba(255,255,255,.3);font-size:10px">نشط ✅</p>' : '') + '</div></div>';
+}
+
+function switchTab(tab) {
+  var tabs = ['tabHome', 'tabStore', 'tabWallet', 'tabWithdraw', 'tabHistory'];
+  for (var i = 0; i < tabs.length; i++) $(tabs[i]).classList.add('hidden');
+  $('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(function(n) {
+    var active = n.dataset.tab === tab;
+    n.querySelector('.nav-label').style.color = active ? '#c9a84c' : 'rgba(255,255,255,.4)';
+    n.querySelector('.nav-label').style.fontWeight = active ? '700' : '400';
+    n.style.transform = active ? 'scale(1.1)' : 'scale(1)';
+  });
+}
+
+// ===== WITHDRAW =====
+function updateWithdrawPreview() {
+  var a = parseFloat($('withdrawAmt').value);
+  $('withdrawIQDPreview').textContent = a > 0 ? '= ' + Math.round(a * IQD_RATE).toLocaleString() + ' دينار عراقي' : '';
+}
+
+async function submitWithdraw() {
+  hideErr('withdrawErr');
+  var amt = parseFloat($('withdrawAmt').value);
+  var telegram = $('withdrawTelegram').value.trim();
+  var note = $('withdrawNote').value.trim();
+
+  if (!amt || amt <= 0) { showErr('withdrawErr', 'أدخل مبلغ صحيح'); return; }
+  if (!telegram) { showErr('withdrawErr', 'أدخل حساب تليكرام'); return; }
+  if (!currentUserData || amt > (currentUserData.totalProfit || 0)) { showErr('withdrawErr', 'الرصيد غير كافي!'); return; }
+  if (amt < 1) { showErr('withdrawErr', 'الحد الأدنى $1'); return; }
+
+  $('withdrawBtn').disabled = true;
+  $('withdrawBtn').textContent = 'جاري الإرسال...';
+
+  try {
+    currentUserData.totalProfit = (currentUserData.totalProfit || 0) - amt;
+    currentUserData.withdrawals = currentUserData.withdrawals || [];
+    var wObj = {amountUSD: amt, amountIQD: Math.round(amt * IQD_RATE), telegram: telegram, note: note, date: new Date().toISOString(), status: 'pending'};
+    currentUserData.withdrawals.push(wObj);
+    await setUser(currentUser.email, currentUserData);
+
+    await db.collection("withdrawals").add({
+      email: currentUser.email, name: currentUserData.name, phone: currentUserData.phone,
+      amountUSD: amt, amountIQD: Math.round(amt * IQD_RATE), telegram: telegram, note: note,
+      createdAt: new Date().toISOString(), dateKey: todayKey(), status: 'pending'
+    });
+
+    renderDashboard();
+    $('withdrawAmt').value = '';
+    $('withdrawTelegram').value = '';
+    $('withdrawNote').value = '';
+    $('withdrawIQDPreview').textContent = '';
+    showToast('تم إرسال طلب السحب! سنتواصل معك عبر تليكرام 📩');
+  } catch(e) {
+    console.error(e);
+    showErr('withdrawErr', 'حصل خطأ، حاول مرة أخرى');
+  }
+  $('withdrawBtn').disabled = false;
+  $('withdrawBtn').textContent = '🏧 تأكيد السحب';
+}
+
+// ===== STORE =====
+function buildStore() {
+  $('storeGrid').innerHTML = PACKAGES.map(function(p, i) {
+    return '<div class="pkg-card" style="border:1px solid ' + p.color + '33"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,' + p.color + ',transparent)"></div>' + (p.amount === 100 ? '<div style="position:absolute;top:10px;left:-20px;background:#c9a84c;color:#0a0a1a;font-size:9px;font-weight:900;padding:3px 24px;transform:rotate(45deg)">VIP</div>' : '') + '<div style="font-size:32px;margin-bottom:6px">' + p.icon + '</div><h3 style="font-size:13px;color:' + p.color + ';font-weight:800;margin-bottom:4px">' + p.tier + '</h3><p style="font-size:10px;color:rgba(255,255,255,.3);margin-bottom:8px">' + p.desc + '</p><div style="font-size:22px;font-weight:900;margin-bottom:8px">$' + p.amount + '</div><div style="background:rgba(201,168,76,.08);border-radius:8px;padding:5px;font-size:10px;color:rgba(201,168,76,.6)">🔑 كود</div></div>';
+  }).join('');
+}
+
+async function redeemCode() {
+  hideErr('redeemErr');
+  var code = $('redeemCodeInput').value.trim().toUpperCase();
+  if (!code) { showErr('redeemErr', 'أدخل الكود'); return; }
+  $('redeemBtn').disabled = true;
+  $('redeemBtn').textContent = 'جاري التحقق...';
+
+  try {
+    var snap = await db.collection("codes").doc(code).get();
+    if (!snap.exists) { showErr('redeemErr', '❌ كود غير صحيح'); $('redeemBtn').disabled = false; $('redeemBtn').textContent = '🔓 تفعيل'; return; }
+    var codeData = snap.data();
+    if (codeData.used) { showErr('redeemErr', '❌ مستخدم مسبقاً'); $('redeemBtn').disabled = false; $('redeemBtn').textContent = '🔓 تفعيل'; return; }
+    var pkg = PACKAGES.find(function(p) { return p.id === codeData.packageId; });
+    if (!pkg) { $('redeemBtn').disabled = false; $('redeemBtn').textContent = '🔓 تفعيل'; return; }
+
+    await db.collection("codes").doc(code).update({used: true, usedBy: currentUser.email, usedAt: new Date().toISOString()});
+    var d = await getUser(currentUser.email);
+    if (!d) d = currentUserData;
+    d.investments = d.investments || [];
+    d.investments.push({packageId: pkg.id, amount: pkg.amount, tier: pkg.tier, icon: pkg.icon, date: new Date().toISOString(), code: code});
+    d.totalInvested = (d.totalInvested || 0) + pkg.amount;
+    await setUser(currentUser.email, d);
+    currentUserData = d;
+    renderDashboard();
+    $('redeemCodeInput').value = '';
+    showToast('تم تفعيل ' + pkg.icon + ' ' + pkg.tier + ' 🎉');
+  } catch(e) {
+    console.error(e);
+    showErr('redeemErr', 'حصل خطأ');
+  }
+  $('redeemBtn').disabled = false;
+  $('redeemBtn').textContent = '🔓 تفعيل';
+}
+
+// ===== ADMIN =====
+function switchAdminTab(tab) {
+  var tabs = ['adminTabWithdrawals', 'adminTabCodes', 'adminTabProfits', 'adminTabUsers'];
+  for (var i = 0; i < tabs.length; i++) $(tabs[i]).classList.add('hidden');
+  $('adminTab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+  document.querySelectorAll('.admin-tab').forEach(function(t) { t.classList.toggle('active', t.dataset.atab === tab); });
+}
+
+function buildCodeSelect() {
+  $('codePackageSelect').innerHTML = '<option value="">-- اختر --</option>' + PACKAGES.map(function(p) { return '<option value="' + p.id + '">' + p.icon + ' ' + p.tier + ' $' + p.amount + '</option>'; }).join('');
+}
+
+async function loadAdmin() {
+  try {
+    adminUsers = await getAllUsers();
+    adminCodes = await getAllCodes();
+    adminWithdrawals = await getTodayWithdrawals();
+  } catch(e) { console.error("loadAdmin error:", e); }
+  renderAdminStats();
+  renderAdminCodes();
+  renderAdminUsers();
+  renderProfitUsers();
+  renderAdminWithdrawals();
+}
+
+function renderAdminStats() {
+  var totalInvested = adminUsers.reduce(function(s, u) { return s + (u.totalInvested || 0); }, 0);
+  var activeCodes = adminCodes.filter(function(c) { return !c.used; }).length;
+  var pendingWithdrawals = adminWithdrawals.filter(function(w) { return w.status === 'pending'; }).length;
+
+  $('adminStat1').textContent = adminUsers.length;
+  $('adminStat2').textContent = '$' + totalInvested;
+  $('adminStat3').textContent = activeCodes;
+  $('adminStat4').textContent = pendingWithdrawals;
+
+  if (pendingWithdrawals > 0) {
+    $('withdrawBadge').textContent = pendingWithdrawals;
+    $('withdrawBadge').classList.remove('hidden');
+  } else {
+    $('withdrawBadge').classList.add('hidden');
+  }
+}
+
+function renderAdminWithdrawals() {
+  var pending = adminWithdrawals.filter(function(w) { return w.status === 'pending'; });
+  var done = adminWithdrawals.filter(function(w) { return w.status !== 'pending'; });
+
+  if (adminWithdrawals.length === 0) {
+    $('adminWithdrawList').innerHTML = '<div class="empty-state"><div style="font-size:50px">✅</div><p style="margin-top:10px">لا يوجد طلبات اليوم</p></div>';
+    return;
+  }
+
+  var html = '';
+  if (pending.length > 0) {
+    html += '<p style="color:#f87171;font-size:13px;font-weight:700;margin-bottom:10px">⏳ بانتظار التحويل (' + pending.length + ')</p>';
+    for (var i = 0; i < pending.length; i++) {
+      var w = pending[i];
+      html += '<div class="withdraw-card withdraw-pending"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><div><p style="font-weight:800;font-size:15px">' + (w.name||'') + '</p><p style="color:rgba(255,255,255,.3);font-size:11px">' + (w.phone||'') + '</p></div><div style="text-align:left"><p style="color:#f87171;font-weight:900;font-size:20px">$' + w.amountUSD + '</p><p style="color:rgba(255,255,255,.3);font-size:11px">' + Math.round(w.amountUSD * IQD_RATE).toLocaleString() + ' د.ع</p></div></div><div style="background:rgba(201,168,76,.06);border-radius:10px;padding:10px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:rgba(255,255,255,.4);font-size:11px">📱 تليكرام:</span><span style="color:#60a5fa;font-size:13px;font-weight:700">' + (w.telegram||'') + '</span></div>' + (w.note ? '<div style="display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,.4);font-size:11px">📝</span><span style="color:rgba(255,255,255,.6);font-size:12px">' + w.note + '</span></div>' : '') + '<div style="display:flex;justify-content:space-between;margin-top:4px"><span style="color:rgba(255,255,255,.4);font-size:11px">⏰</span><span style="color:rgba(255,255,255,.5);font-size:12px">' + formatTime(w.createdAt) + '</span></div></div><button onclick="markWithdrawDone(\'' + w._id + '\')" style="width:100%;padding:10px;background:linear-gradient(135deg,#4ade80,#22c55e);border:none;border-radius:10px;color:#0a0a1a;font-size:13px;font-weight:800;cursor:pointer">✅ تم التحويل</button></div>';
+    }
+  }
+  if (done.length > 0) {
+    html += '<p style="color:#4ade80;font-size:13px;font-weight:700;margin:16px 0 10px">✅ تم (' + done.length + ')</p>';
+    for (var j = 0; j < done.length; j++) {
+      var wd = done[j];
+      html += '<div class="withdraw-card withdraw-done"><div style="display:flex;justify-content:space-between"><div><p style="font-weight:700;font-size:14px">' + (wd.name||'') + '</p><p style="color:rgba(255,255,255,.25);font-size:11px">' + formatTime(wd.createdAt) + '</p></div><div style="text-align:left"><p style="color:rgba(255,255,255,.4);font-weight:800">$' + wd.amountUSD + '</p><p style="color:#4ade80;font-size:10px">تم ✅</p></div></div></div>';
+    }
+  }
+  $('adminWithdrawList').innerHTML = html;
+}
+
+async function markWithdrawDone(docId) {
+  try {
+    await db.collection("withdrawals").doc(docId).update({status: 'done'});
+    adminWithdrawals = await getTodayWithdrawals();
+    renderAdminWithdrawals();
+    renderAdminStats();
+    showToast('تم تأكيد التحويل ✅');
+  } catch(e) { console.error(e); showToast('خطأ', 'error'); }
+}
+
+async function generateCodes() {
+  var pkgId = parseInt($('codePackageSelect').value);
+  var count = parseInt($('codeCount').value) || 1;
+  if (!pkgId) { showToast('اختر باقة', 'error'); return; }
+  var pkg = PACKAGES.find(function(p) { return p.id === pkgId; });
+  if (!pkg || count < 1 || count > 50) return;
+
+  var newCodes = [];
+  for (var i = 0; i < count; i++) {
+    var code = generateCode();
+    var codeData = {code: code, packageId: pkg.id, amount: pkg.amount, tier: pkg.tier, icon: pkg.icon, used: false, createdAt: new Date().toISOString()};
+    await db.collection("codes").doc(code).set(codeData);
+    newCodes.push(codeData);
+  }
+  adminCodes = newCodes.concat(adminCodes);
+  renderAdminCodes();
+  renderAdminStats();
+  showToast(count + ' كود ' + pkg.icon + ' 🎉');
+
+  var codesText = newCodes.map(function(c) { return c.code; }).join('\n');
+  $('modal').innerHTML = '<div class="modal-card"><button class="modal-close" onclick="closeModal()">✕</button><div style="text-align:center;margin-bottom:20px"><div style="font-size:40px;margin-bottom:8px">🎟️</div><h3 style="color:#c9a84c;font-weight:800">الأكواد الجديدة</h3><p style="color:rgba(255,255,255,.4);font-size:12px">' + pkg.icon + ' ' + pkg.tier + ' $' + pkg.amount + '</p></div><div style="background:rgba(0,0,0,.3);border-radius:12px;padding:16px;margin-bottom:16px">' + newCodes.map(function(c) { return '<div style="text-al
